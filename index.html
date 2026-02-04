@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>رصيد الإجازات للعمال</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div>
+        <h1>بوابة رصيد الإجازات</h1>
+        <p>اعرف رصيدك من الإجازات بسهولة باستخدام الكود ورقم البطاقة.</p>
+      </div>
+      <span class="badge">نسخة تجريبية</span>
+    </header>
+
+    <main>
+      <section class="card" aria-labelledby="lookup-title">
+        <h2 id="lookup-title">استعلام العامل</h2>
+        <form id="lookup-form" class="form-grid">
+          <label>
+            كود العامل
+            <input type="text" name="workerCode" required placeholder="مثال: 1023" />
+          </label>
+          <label>
+            رقم البطاقة
+            <input
+              type="text"
+              name="nationalId"
+              required
+              placeholder="مثال: 29805151234567"
+            />
+          </label>
+          <button type="submit" class="primary">عرض الرصيد</button>
+        </form>
+        <div id="lookup-result" class="result" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="card" aria-labelledby="admin-title">
+        <h2 id="admin-title">رفع بيانات العمال</h2>
+        <p class="muted">
+          ارفع ملف CSV يحتوي على الأعمدة التالية: <strong>code</strong>،
+          <strong>id</strong>، <strong>balance</strong>، <strong>name</strong> (اختياري).
+        </p>
+        <div class="upload">
+          <input id="data-file" type="file" accept=".csv" />
+          <button id="clear-data" type="button" class="ghost">مسح البيانات المحفوظة</button>
+        </div>
+        <pre class="sample">
+code,id,balance,name
+1023,29805151234567,12,أحمد علي
+2041,29907181234567,7,سارة محمد
+        </pre>
+        <div id="upload-status" class="result" role="status" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>يتم حفظ البيانات محليًا داخل المتصفح لأغراض العرض فقط.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
